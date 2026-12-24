@@ -81,6 +81,8 @@ h1,h2,h3,p{margin:0}
 .portrait-inner{position:relative;border-radius:45% 45% 40% 40%;transform-origin:50% 92%;transition:transform .5s cubic-bezier(.2,.9,.25,1);
   will-change:transform}
 .portrait{display:block;height:clamp(240px,48svh,455px);width:auto;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 86%,rgba(0,0,0,.35) 97%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 86%,rgba(0,0,0,.35) 97%,transparent 100%);
   filter:drop-shadow(0 18px 50px rgba(0,0,0,.55)) saturate(1.02) contrast(1.02)}
 .hair-tint{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .45s ease;
   background:radial-gradient(58% 26% at 50% 7%,var(--hair-color,transparent) 0%,transparent 74%);
@@ -728,7 +730,7 @@ html.shot .about{min-height:auto}
   var bubbleTimer;
   function hideBubble(){ bubble.classList.remove('show'); clearTimeout(bubbleTimer); }
   function showBubble(text){
-    if(window.innerWidth < 760){ toast(text); return; }
+    toast(text); return;
     bubble.textContent = text;
     bubble.classList.add('show');
     clearTimeout(bubbleTimer);
